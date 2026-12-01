@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>THE VAULT · V21 UNIFIED — 23-Theme Desk & Projection · R900 Start</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       BASE DESIGN TOKENS & DYNAMIC 23-DAY THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg: #040812;
+      --surface: rgba(11, 19, 38, 0.87);
+      --surface-solid: #0b1326;
+      --surface-2: rgba(17, 29, 56, 0.91);
+      --surface-3: #17274a;
+      --metallic: #264078;
+      --metallic-glow: #3b63b8;
+      --border: rgba(56, 86, 148, 0.38);
+      --border-strong: rgba(216, 169, 0, 0.5);
+      --gold: #d8a900;
+      --gold-bright: #f5c71a;
+      --gold-soft: rgba(216, 169, 0, 0.15);
+      --text: #f3f6fc;
+      --muted: #93a4c3;
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --radius: 18px;
+      --bg-grad: radial-gradient(circle at 85% -10%, #172b59 0%, #070e20 45%, var(--bg) 100%);
+      --hero-grad: linear-gradient(125deg, rgba(8, 14, 32, 0.96) 0%, rgba(16, 31, 66, 0.92) 55%, rgba(38, 64, 120, 0.55) 100%);
+      --thead-grad: linear-gradient(180deg, #112652, #091530);
+      --thead-text: #ffffff;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.44);
+      --btn-gold-text: #070b14;
+      --bg-photo-opacity: 0.36;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* Full-Screen Atmospheric Photo Backdrop & Theme Tint Overlay */
+    .vault-bg-photo {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url("1000045612.jpg");
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      opacity: var(--bg-photo-opacity, 0.36);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .vault-bg-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--bg-grad);
+      opacity: calc(1 - (var(--bg-photo-opacity, 0.36) * 0.52));
+      pointer-events: none;
+      transition: background 0.45s ease, opacity 0.3s ease;
+    }
+
+    body.mode-hero-only .vault-bg-photo { opacity: 0 !important; }
+    body.mode-hero-only .vault-bg-tint { opacity: 1 !important; }
+
+    /* Celebratory Fireworks Overlay Canvas */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10000;
+    }
+
+    .mono, .num { font-variant-numeric: tabular-nums; }
+    .code-font { font-family: "JetBrains Mono", monospace; }
+
+    .app {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 16px 76px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       HERO & LIVE TELEMETRY HEADER
+       ========================================================================== */
+    .hero {
+      position: relative;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 20px 24px;
+      background: var(--hero-grad);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.52);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      transition: background 0.45s ease, border-color 0.45s ease;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1 1 540px;
+      min-width: 0;
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--metallic-glow), var(--gold));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px var(--gold-soft);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .hero-portrait-frame:hover {
+      transform: scale(1.03);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65), 0 0 28px var(--gold-soft);
+    }
+    .hero-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 17px;
+      display: block;
+      background: var(--surface-solid);
+    }
+    .hero-portrait-badge {
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface-solid);
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    body.mode-backdrop-only .hero-portrait-frame { display: none; }
+
+    .hero-brand { max-width: 650px; min-width: 0; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-strong);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+      animation: pulseGlow 1.8s infinite ease-in-out;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.32rem, 2.7vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 span { color: var(--gold-bright); }
+    .hero-sub { margin: 0; font-size: 0.87rem; color: var(--muted); }
+
+    .hero-telemetry {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      flex: 1 1 400px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill.gold { border-color: var(--gold); color: var(--gold-bright); background: var(--gold-soft); }
+    .pill.blue { border-color: var(--metallic-glow); color: var(--text); background: var(--surface-2); }
+    .pill.wa { border-color: #25d366; color: #86efac; background: rgba(37, 211, 102, 0.14); }
+    body.is-light-theme .pill.wa { color: #15803d; }
+    .pill.open-now {
+      border-color: var(--ok);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.22);
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.3);
+    }
+    body.is-light-theme .pill.open-now { color: #15803d; }
+
+    /* ==========================================================================
+       CONTROLS, BUTTONS & INPUTS
+       ========================================================================== */
+    button, select, input {
+      min-height: 42px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    button {
+      background: linear-gradient(180deg, var(--surface-3), var(--surface-solid));
+      color: var(--text);
+      border: 1px solid var(--metallic);
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button:hover:not(:disabled) {
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    button.gold {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      color: var(--btn-gold-text, #070b14);
+      border-color: var(--gold-bright);
+      box-shadow: 0 4px 16px var(--gold-soft);
+    }
+
+    button.wa-btn {
+      background: linear-gradient(180deg, #25d366, #16a34a);
+      color: #041309;
+      border-color: #4ade80;
+    }
+
+    button.emergency {
+      background: linear-gradient(180deg, #ef4444, #991b1b);
+      border-color: #fca5a5;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.38);
+    }
+
+    select, input[type="number"], input[type="text"], input[type="date"] {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+    /* ==========================================================================
+       TOP DUAL-INTERFACE WORKSPACE SWITCHER & COLLAPSIBLE SETTINGS DRAWER
+       ========================================================================== */
+    .workspace-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .dual-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      flex: 1 1 520px;
+      background: var(--surface-solid);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .workspace-btn {
+      min-height: 48px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.91rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .workspace-btn:hover { color: var(--text); border-color: var(--border); transform: none; box-shadow: none; }
+    .workspace-btn.active {
+      background: linear-gradient(135deg, var(--metallic), var(--surface-3));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .ws-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-bright);
+      border: 1px solid var(--border-strong);
+    }
+
+    .workspace-quick-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .settings-drawer {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .settings-drawer.collapsed { display: none; }
+    .settings-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .field-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .field-label.locked { color: var(--gold-bright); font-weight: 700; }
+
+    .photo-control-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      width: 100%;
+    }
+    .photo-control-strip input[type="range"] {
+      min-height: 28px;
+      accent-color: var(--gold-bright);
+      cursor: pointer;
+      width: 130px;
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+
+    .warning-banner {
+      display: none;
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      color: #fecaca;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    body.is-light-theme .warning-banner { color: #991b1b; }
+    .warning-banner.show { display: block; }
+
+    .interface-view { display: none; animation: fadeIn 0.22s ease; }
+    .interface-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==========================================================================
+       INTERFACE 1: LIVE EXECUTION DESK & DAILY JOURNAL
+       ========================================================================== */
+    .day-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .day-banner-title { font-size: 1.12rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .day-theme-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+    .day-banner-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+    .progress-track-wrap { flex: 1 1 260px; max-width: 420px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .progress-bar-bg {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright), var(--ok));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .kpi-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-tile {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kpi-tile-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-tile-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .slot-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .slot-card:hover { border-color: var(--metallic-glow); }
+    .slot-card.complete {
+      border-color: var(--ok);
+      background: linear-gradient(180deg, var(--ok-soft), var(--surface));
+    }
+    .slot-card.active-hour {
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 0 26px var(--gold-soft);
+    }
+
+    .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+    .slot-window {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .hour-badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--surface-solid);
+    }
+    .hour-badge.open {
+      border-color: var(--ok);
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.22);
+    }
+    body.is-light-theme .hour-badge.open { color: #15803d; }
+    .hour-badge.upcoming {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+    }
+    .slot-sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+    .slot-amount {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slot-rounds { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+    .round-tick {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      user-select: none;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.16s ease;
+    }
+    .round-tick:hover:not(.locked-tick) { border-color: var(--gold); }
+    .round-tick-left { display: flex; align-items: center; gap: 10px; }
+    .round-tick input {
+      min-height: 19px;
+      width: 19px;
+      height: 19px;
+      margin: 0;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+    /* Locked Ticked Round State */
+    .round-tick.checked,
+    .round-tick.locked-tick {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--text);
+      cursor: not-allowed;
+    }
+    .round-tick.locked-tick input {
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .round-tick.session-open:not(.checked) {
+      border-color: var(--gold-bright);
+      background: var(--gold-soft);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .session-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+    .session-pill.open {
+      background: rgba(34, 197, 94, 0.24);
+      color: #86efac;
+      border: 1px solid var(--ok);
+    }
+    .session-pill.locked {
+      background: rgba(34, 197, 94, 0.26);
+      color: #86efac;
+      border: 1px solid var(--ok);
+    }
+    body.is-light-theme .session-pill.open,
+    body.is-light-theme .session-pill.locked { color: #15803d; }
+    .session-pill.closed {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .slot-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .slot-sigs { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .slot-sig-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--gold-bright);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      word-break: break-word;
+    }
+
+    .desk-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Inline Reset Confirmation Bar (No window.confirm used) */
+    .reset-confirm-strip {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .reset-confirm-strip.show { display: flex; }
+
+    /* ==========================================================================
+       CARDS, JOURNAL NOTES & TABLES
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 18px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card h2, .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 98px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      outline: none;
+      resize: vertical;
+      line-height: 1.48;
+    }
+    textarea:focus { border-color: var(--gold-bright); box-shadow: 0 0 0 3px var(--gold-soft); }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .note-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .note-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+    .note-box-title { font-weight: 800; font-size: 0.92rem; color: var(--text); }
+    .note-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+    }
+    .note-tag.diff { background: rgba(245, 158, 11, 0.16); color: var(--warn); border: 1px solid var(--warn); }
+    .note-tag.spend { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid var(--danger); }
+    body.is-light-theme .note-tag.spend { color: #b91c1c; }
+
+    .spending-quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .note-status-line {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       INTERFACE 2: ANALYTICS, LEDGER, PROJECTION & GOVERNANCE
+       ========================================================================== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kpi-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.52rem;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proj-banner-note {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+    thead th {
+      background: var(--thead-grad);
+      color: var(--thead-text);
+      padding: 12px 12px;
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1.5px solid var(--gold);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    tbody tr.won-day { background: rgba(34, 197, 94, 0.2); }
+    tbody tr.current-day { outline: 2px solid var(--gold-bright); outline-offset: -2px; }
+
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 0.78rem; }
+    .status-badge.won { color: #86efac; }
+    body.is-light-theme .status-badge.won { color: #15803d; }
+    .status-badge.pending { color: var(--muted); }
+
+    .alloc-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .alloc-row {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+    .alloc-row-top { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 6px; }
+    .alloc-mini-bar { height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+    .alloc-mini-fill { height: 100%; border-radius: 999px; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+      gap: 10px;
+    }
+    .cal-cell {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cal-cell.active {
+      border: 2px solid var(--gold-bright);
+      background: var(--gold-soft);
+    }
+    .cal-cell.sealed {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+    .cal-swatch-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .rule-item:hover { border-color: var(--gold); }
+
+    /* ==========================================================================
+       EMERGENCY PAUSE MODAL & TOAST
+       ========================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.94);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .overlay.hidden { display: none; }
+    .modal-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--danger);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .big-timer {
+      font-size: 3.4rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+      margin: 14px 0;
+    }
+    .breath-ring {
+      width: 116px;
+      height: 116px;
+      margin: 14px auto;
+      border-radius: 50%;
+      border: 3px solid var(--metallic-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #bfdbfe;
+      animation: breathe 8s infinite ease-in-out;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.92); border-color: var(--metallic-glow); }
+      50% { transform: scale(1.12); border-color: var(--gold-bright); }
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-solid);
+      border: 1.5px solid var(--gold-bright);
+      color: var(--text);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      z-index: 9998;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast-msg.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 680px) {
+      .dual-switcher { grid-template-columns: 1fr; }
+      .hero { padding: 18px; }
+      .hero-telemetry { justify-content: flex-start; }
+      .hero-identity { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .hero-portrait-frame { width: 92px; height: 92px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Full-Screen Atmospheric Photo Backdrop & Theme Overlay -->
+  <div class="vault-bg-photo" id="vaultBgPhoto" aria-hidden="true"></div>
+  <div class="vault-bg-tint" aria-hidden="true"></div>
+
+  <!-- Celebratory Multi-Burst Fireworks Canvas -->
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+
+  <!-- Emergency 5-Minute Cooldown Modal -->
+  <div class="overlay hidden" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseModalTitle">
+    <div class="modal-card">
+      <h2 id="pauseModalTitle" style="color:#fca5a5; margin-top:0; font-size:1.25rem;">EMERGENCY STOP — 5-MIN RESET</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">Hands off execution. Follow the breathing cadence until the cooldown completes.</p>
+      <div class="breath-ring" id="breathPrompt">INHALE</div>
+      <div class="big-timer" id="pauseClock">05:00</div>
+      <p id="pauseStepText" style="font-size:0.88rem; color:#dbeafe; margin-bottom:18px;">Phase 1 (5:00–3:20): Physical stop. Step away from impulsive decisions.</p>
+      <button type="button" id="endPauseBtn" style="width:100%;">End Pause &amp; Return to Vault</button>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification (replaces alert()) -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <div class="app">
+    <!-- Hero & Live Telemetry Header -->
+    <header class="hero">
+      <div class="hero-identity">
+        <div class="hero-portrait-frame" id="heroPortraitFrame" title="Click to change or upload interface picture">
+          <img id="heroPortraitImg" src="1000045612.jpg" alt="The Vault Legacy Portrait" onerror="this.onerror=null;this.src='https://placehold.co/240x240/0b1326/f5c71a?text=THE+VAULT';" />
+          <span class="hero-portrait-badge">LEGACY VISION</span>
+        </div>
+        <div class="hero-brand">
+          <div class="hero-eyebrow"><span class="pulse-dot"></span> DUAL-INTERFACE · R900 START · 23 UNIQUE DAILY THEMES</div>
+          <h1>THE <span>VAULT</span> · V21 UNIFIED</h1>
+          <p class="hero-sub" id="heroSubtitle">28 rounds/day across 14 hourly windows (2 sessions/hr: :10–:20 &amp; :25–:35) · R900 starting amount · Day 1: R3,75 base / R7,50 per round</p>
+        </div>
+      </div>
+      <div class="hero-telemetry">
+        <span class="pill gold" id="pillRoundsSummary">0/28 rounds ticked</span>
+        <span class="pill blue" id="pillFinalBalance">Final Projected: R8 223 221,36</span>
+        <span class="pill" id="pillSessionWindow">Window: Checking...</span>
+        <span class="pill wa" id="pillWhatsAppStatus">WA Auto-Notify: ON (0721182551)</span>
+        <span class="pill" id="pillLiveClock">Live: --:--:--</span>
+        <span class="pill" id="pillDeviceName">Phone: Thabani</span>
+        <button type="button" class="emergency" id="emergencyPauseBtn">Emergency Pause (5m)</button>
+      </div>
+    </header>
+
+    <!-- Guardrail Warning Banner -->
+    <div class="warning-banner" id="limitWarningBanner" role="alert"></div>
+
+    <!-- Top-Level Dual-Workspace Switcher & Quick Bar -->
+    <div class="workspace-bar">
+      <div class="dual-switcher" role="tablist" aria-label="Primary Vault Interfaces">
+        <button type="button" class="workspace-btn active" id="wsBtnDesk" data-workspace="desk" role="tab" aria-selected="true">
+          <span>1. Execution &amp; Daily Journal</span>
+          <span class="ws-badge">LIVE DESK</span>
+        </button>
+        <button type="button" class="workspace-btn" id="wsBtnAnalytics" data-workspace="analytics" role="tab" aria-selected="false">
+          <span>2. Vault Analytics, Ledger &amp; Governance</span>
+          <span class="ws-badge">23-DAY PROJECTION</span>
+        </button>
+      </div>
+
+      <div class="workspace-quick-controls">
+        <select id="daySelect" aria-label="Select Calendar Day"></select>
+        <select id="themeSelect" aria-label="Select Daily Color Theme"></select>
+        <button type="button" id="toggleSettingsBtn" aria-expanded="false">Configure &amp; Tools ▾</button>
+      </div>
+    </div>
+
+    <!-- Collapsible Configuration & Quick Actions Drawer -->
+    <div class="settings-drawer collapsed" id="settingsDrawer">
+      <div class="settings-grid">
+        <div class="group">
+          <label class="field-label">Start Date: <input type="date" id="startDateInput" value="2026-11-27" /></label>
+          <label class="field-label locked">Rounds/Day (Locked): <input type="number" id="roundsPerDayInput" min="28" max="28" value="28" readonly disabled style="width:68px;" /></label>
+          <label class="field-label locked">Active Hours (Locked): <input type="number" id="hoursPerDayInput" min="14" max="14" value="14" readonly disabled style="width:68px;" /></label>
+          <label class="field-label">Phone Name: <input type="text" id="phoneNameInput" value="Thabani" placeholder="Thabani" style="width:135px;" /></label>
+          <label class="field-label" style="color:#86efac;">WhatsApp No: <input type="text" id="waPhoneInput" value="0721182551" placeholder="0721182551" style="width:130px; border-color:#25d366;" /></label>
+          <label class="field-label" style="color:var(--text); cursor:pointer;">
+            <input type="checkbox" id="waAutoToggle" checked style="min-height:18px; width:18px; height:18px; accent-color:#25d366;" /> Auto-WhatsApp on Tick
+          </label>
+          <label class="field-label" style="color:var(--gold-bright); cursor:pointer;">
+            <input type="checkbox" id="autoDailyThemeToggle" checked style="min-height:18px; width:18px; height:18px; accent-color:var(--gold-bright);" /> Auto-Rotate Daily Color Theme (Unique per Day 1–23)
+          </label>
+        </div>
+        <div class="group">
+          <button type="button" class="wa-btn" id="waSendSummaryBtn">Send Day Summary (WhatsApp)</button>
+          <button type="button" id="testFireworksBtn">Test Fireworks</button>
+          <button type="button" id="voiceSpeakBtn">Speak Projection</button>
+          <button type="button" id="voiceListenBtn">Voice Command</button>
+          <button type="button" id="exportBtn">Backup JSON</button>
+          <button type="button" id="importBtn">Restore JSON</button>
+          <input type="file" id="importInput" accept=".json" hidden />
+        </div>
+      </div>
+
+      <!-- Interface Picture & Backdrop Customization Strip -->
+      <div class="photo-control-strip">
+        <span style="font-size:0.8rem; font-weight:800; color:var(--gold-bright); letter-spacing:0.04em; text-transform:uppercase;">Interface Photo:</span>
+        <label class="field-label">Display Mode:
+          <select id="photoModeSelect" aria-label="Select Interface Picture Display Mode">
+            <option value="both">Framed Portrait + Full Backdrop</option>
+            <option value="backdrop-only">Full Backdrop Only</option>
+            <option value="hero-only">Hero Banner Picture Only</option>
+          </select>
+        </label>
+        <label class="field-label">Backdrop Visibility:
+          <input type="range" id="photoOpacityRange" min="10" max="85" value="36" aria-label="Backdrop Visibility Opacity" />
+          <span id="photoOpacityVal" class="mono" style="color:var(--gold-bright); font-weight:700; min-width:36px;">36%</span>
+        </label>
+        <button type="button" id="changePhotoBtn">Upload / Change Picture</button>
+        <button type="button" id="resetPhotoBtn">Reset Default Photo</button>
+        <input type="file" id="photoUploadInput" accept="image/*" hidden />
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         INTERFACE 1: EXECUTION & DAILY JOURNAL (LIVE DESK)
+         ======================================================================== -->
+    <main class="interface-view active" id="view-desk">
+      <!-- Day Status & Visual Progress Bar -->
+      <div class="day-banner">
+        <div>
+          <div class="day-banner-title">
+            <span id="deskDayHeading">Day 1 · 27 November 2026</span>
+            <span class="day-theme-chip" id="activeDayThemeChip">Day 1 Palette: Royal Gold</span>
+          </div>
+          <div class="day-banner-sub" id="clockCaption">Selected date: 27 November 2026 · Fixed hourly sessions: :10–:20 &amp; :25–:35 · Ticked rounds lock automatically · Phone: Thabani.</div>
+        </div>
+        <div class="progress-track-wrap">
+          <div class="progress-meta">
+            <span id="deskRoundsCounter">0/28 rounds ticked</span>
+            <span id="deskCompletionPct">0% Complete</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="deskProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Execution KPI Tiles -->
+      <div class="kpi-3">
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Assigned Amount Per Round</div>
+          <div class="kpi-tile-val" style="color:var(--gold-bright);" id="boxPerRound">R7,50</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Daily Target Remaining</div>
+          <div class="kpi-tile-val" style="color:#93c5fd;" id="boxTargetRemaining">R210,00</div>
+        </div>
+        <div class="kpi-tile">
+          <div class="kpi-tile-label">Amount Ticked Today</div>
+          <div class="kpi-tile-val" style="color:var(--ok);" id="boxAmountTicked">R0,00</div>
+        </div>
+      </div>
+
+      <!-- 14 Hourly Windows Grid -->
+      <div class="hours-grid" id="hoursGrid"></div>
+
+      <!-- Desk Utility Bar with Inline Reset Confirmation -->
+      <div class="desk-utility-bar">
+        <div class="group">
+          <button type="button" id="untickDayBtn">Untick / Reset This Day</button>
+          <button type="button" id="printPageBtn">Print Desk</button>
+          <button type="button" id="setWithdrawRemBtn">Set Withdraw Reminder</button>
+          <input type="number" id="remMinutesInput" min="1" max="480" value="15" style="width:74px;" aria-label="Reminder minutes" />
+          <span id="voiceFeedback" style="font-size:0.82rem; color:var(--gold-bright); font-weight:600;"></span>
+        </div>
+        <button type="button" class="gold" id="downloadHtmlBtn">Download Standalone HTML</button>
+
+        <!-- Inline Reset Confirmation Strip -->
+        <div class="reset-confirm-strip" id="resetConfirmStrip" role="alert">
+          <span id="resetConfirmText">Unlock and reset all ticked rounds for Day 1?</span>
+          <div class="group">
+            <button type="button" class="emergency" id="confirmResetDayBtn" style="min-height:36px; padding:5px 12px;">Yes, Reset Day</button>
+            <button type="button" id="cancelResetDayBtn" style="min-height:36px; padding:5px 12px;">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Journal & Notes (from V19) -->
+      <section class="card" id="dayNotesCard">
+        <div class="card-header">
+          <h2>Daily Journal &amp; Notes — Difficulties &amp; Spendings</h2>
+          <span class="pill gold" id="notesDayBadge">Day 1 Notes · Auto-Saved</span>
+        </div>
+        <p style="margin:0; font-size:0.84rem; color:var(--muted);">Record any execution difficulties, network/browser friction, emotional triggers, and exact personal/operating spendings for the selected day.</p>
+        <div class="notes-grid">
+          <div class="note-box">
+            <div class="note-box-head">
+              <span class="note-box-title">Difficulties &amp; Challenges Faced</span>
+              <span class="note-tag diff">DIFFICULTIES</span>
+            </div>
+            <textarea id="dayDifficultiesInput" placeholder="Write difficulties faced today (e.g. missed window, slow connection, temptation to chase, fatigue)..."></textarea>
+          </div>
+          <div class="note-box">
+            <div class="note-box-head">
+              <span class="note-box-title">Spendings &amp; Expenses Notes</span>
+              <span class="note-tag spend">SPENDINGS</span>
+            </div>
+            <textarea id="daySpendingsInput" placeholder="Write spendings &amp; reasons (e.g. R120 data bundle, R250 groceries, R80 transport)..."></textarea>
+            <div class="spending-quick-row">
+              <label class="field-label">Total Day Spending (R):
+                <input type="number" id="daySpendingAmountInput" step="0.01" min="0" placeholder="0.00" style="width:124px; min-height:38px;" />
+              </label>
+              <button type="button" id="saveDayNotesBtn" class="gold" style="min-height:38px; padding:6px 15px;">Save Notes</button>
+            </div>
+          </div>
+        </div>
+        <div class="note-status-line">
+          <span id="notesSavedStatus">Auto-saved locally per calendar day &amp; included in JSON backup.</span>
+          <span id="total23DaySpendingSummary" style="color:var(--gold-bright); font-weight:700;">Total 23-Day Recorded Spendings: R0,00</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         INTERFACE 2: VAULT ANALYTICS, LEDGER & GOVERNANCE
+         ======================================================================== -->
+    <main class="interface-view" id="view-analytics">
+      <!-- 4 Financial Overview Cards -->
+      <div class="grid-4">
+        <div class="card" style="margin-bottom:0;">
+          <div class="kpi-label">Money Recorded (Vault Pool)</div>
+          <div class="kpi-val" id="valRecorded">R0,00</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Ticked rounds + extra recorded</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="kpi-label">Money Withdrawn (Protected)</div>
+          <div class="kpi-val" style="color:var(--ok);" id="valWithdrawn">R0,00</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Locked outside active risk</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="kpi-label">Unwithdrawn Exposure</div>
+          <div class="kpi-val" style="color:var(--warn);" id="valExposure">R0,00</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Recorded minus withdrawn</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <div class="kpi-label">Final Day Projected Balance</div>
+          <div class="kpi-val" style="color:#93c5fd;" id="valProjected">R8 223 221,36</div>
+          <div style="font-size:0.8rem; color:var(--muted);">Cumulative through Day 23</div>
+        </div>
+      </div>
+
+      <!-- 23-Day Target Projection Table -->
+      <section class="card">
+        <div class="card-header">
+          <h2>23-Day Target Projection · R900 Start (R3,75 Day 1 Base)</h2>
+          <span class="pill blue">28 Rounds/Day Locked</span>
+        </div>
+        <div class="proj-banner-note">
+          Balances are recalculated from an <strong>R900,00</strong> starting reference across <strong>28 locked rounds/day</strong> (2 fixed sessions per hour: <code>:10–:20</code> and <code>:25–:35</code> across all 14 scheduled hours). All base amounts are proportionally scaled to the <strong>R3,75</strong> Day 1 base (<strong>R7,50</strong> per round, <strong>R210,00</strong> Day 1 target) while preserving the Day 12 reduction curve.
+        </div>
+        <div class="table-wrap" style="max-height:460px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Date</th>
+                <th>Base</th>
+                <th>Per-Round Amount</th>
+                <th>Daily Target</th>
+                <th>Projected Cumulative Balance</th>
+                <th>Day Result</th>
+              </tr>
+            </thead>
+            <tbody id="fullProjectionBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Withdraw Ledger & Auto-Split Allocation -->
+      <div class="grid-2">
+        <section class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2>Withdraw Ledger &amp; Extra Gains</h2>
+          </div>
+          <div class="group" style="margin-bottom:12px;">
+            <select id="txType" aria-label="Transaction Type">
+              <option value="recorded">Record Extra Gain (+)</option>
+              <option value="withdrawn">Log Protected Withdrawal (-)</option>
+            </select>
+            <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="Amount (R)" style="width:128px;" />
+            <input type="text" id="txNote" placeholder="Note (e.g. Vault sweep)" style="flex:1; min-width:140px;" />
+            <button type="button" class="gold" id="addTxBtn">Save Entry</button>
+          </div>
+          <div class="table-wrap" style="max-height:270px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day / Date</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Note</th>
+                </tr>
+              </thead>
+              <tbody id="txHistoryBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2>Money-Allocation Plan (Auto-Split)</h2>
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted); margin:0 0 12px;">Percentage splits dynamically calculated against your Recorded Vault Pool:</p>
+          <div class="group" style="margin-bottom:10px;">
+            <label class="field-label">Vault Reserve % <input type="number" id="allocVault" min="0" max="100" value="50" style="width:72px;" /></label>
+            <label class="field-label">Withdraw Pay % <input type="number" id="allocWithdraw" min="0" max="100" value="30" style="width:72px;" /></label>
+            <label class="field-label">Active Desk % <input type="number" id="allocDesk" min="0" max="100" value="20" style="width:72px;" /></label>
+          </div>
+          <div class="alloc-bars" id="allocationBreakdown"></div>
+        </section>
+      </div>
+
+      <!-- Interactive 23-Day Calendar Grid with Unique Theme Swatches -->
+      <section class="card">
+        <div class="card-header">
+          <h2>23-Day Calendar Date Allocation (23 Unique Daily Palettes)</h2>
+          <span style="font-size:0.82rem; color:var(--muted);">Tap any day card to activate its unique color theme and Live Execution Desk</span>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+      </section>
+
+      <!-- Stop-Rules & Daily Guardrails -->
+      <div class="grid-2">
+        <section class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2>Daily Limits &amp; Guardrails</h2>
+          </div>
+          <div class="group" style="margin-bottom:14px;">
+            <label class="field-label locked">Max Rounds/Day (Locked) <input type="number" id="limitRoundsInput" min="28" max="28" value="28" readonly disabled style="width:78px;" /></label>
+            <label class="field-label">Max Withdrawals/Day <input type="number" id="limitWithdrawsInput" min="1" max="20" value="3" style="width:78px;" /></label>
+            <label class="field-label">Min Withdraw % <input type="number" id="minWithdrawPctInput" min="0" max="100" value="30" style="width:78px;" /></label>
+          </div>
+          <button type="button" class="gold" id="saveLimitsBtn">Save Daily Limits</button>
+        </section>
+
+        <section class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2>Mandatory Stop-Rules &amp; Emotional Control</h2>
+          </div>
+          <div id="stopRulesList"></div>
+          <button type="button" class="emergency" id="rulesPauseBtn" style="width:100%; margin-top:10px;">Launch 5-Minute Emotional Reset</button>
+        </section>
+      </div>
+
+      <!-- Progress Reports & 23-Day Journal Log -->
+      <div class="grid-2">
+        <section class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2>Weekly &amp; Missed-Round Summary</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Window</th>
+                  <th>Ticked</th>
+                  <th>Missed</th>
+                  <th>Money Made</th>
+                  <th>Withdrawn</th>
+                </tr>
+              </thead>
+              <tbody id="weeklyReportBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" style="margin-bottom:0;">
+          <div class="card-header">
+            <h2>Calendar Day Progress History</h2>
+          </div>
+          <div class="table-wrap" style="max-height:340px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Date</th>
+                  <th>Per-Round</th>
+                  <th>Ticked</th>
+                  <th>Money Made</th>
+                </tr>
+              </thead>
+              <tbody id="dailyReportBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>23-Day Difficulties &amp; Spendings Journal Log</h2>
+          <span class="pill gold" id="reportTotalSpendBadge">Total Spendings: R0,00</span>
+        </div>
+        <div class="table-wrap" style="max-height:380px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>Date</th>
+                <th>Difficulties Faced</th>
+                <th>Spendings Notes</th>
+                <th>Spending Amount</th>
+              </tr>
+            </thead>
+            <tbody id="notesReportBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "the_vault_v21_unified_23themes_r375_900start_thabani_v1";
+      const LEGACY_KEYS = [
+        "the_vault_v20_unified_23day_r280_800start_thabani_v1",
+        "the_vault_v19_800_start_280_base_23day_notes_difficulties_spendings_thabani_v1",
+        "the_vault_v18_800_start_280_base_23day_28rounds_scaled_risk_thabani_v1"
+      ];
+
+      /* ========================================================================
+         R900 START · R3.75 DAY 1 BASE (PROPORTIONALLY SCALED 3.75 / 2.80)
+         ======================================================================== */
+      const STARTING_REF = 900.00;
+      const RAW_280_SERIES = [
+        2.80, 5.60, 8.09, 12.75, 21.15, 36.09, 60.98, 103.29, 176.71, 311.11,
+        517.69, 784.00, 1236.49, 2060.80, 3503.36, 4945.93, 7728.01, 10819.19,
+        15455.99, 15455.99, 15455.99, 15455.99, 15455.99
+      ];
+      const SCALE_FACTOR = 3.75 / 2.80;
+      const DAY_BASE_RATES = RAW_280_SERIES.map((val, idx) =>
+        idx === 0 ? 3.75 : +(val * SCALE_FACTOR).toFixed(2)
+      );
+
+      const TOTAL_DAYS = DAY_BASE_RATES.length;
+      const REST_DAY_INDEX = -1;
+      const LOCKED_ROUNDS_PER_DAY = 28;
+      const LOCKED_HOURS_PER_DAY = 14;
+
+      /* ========================================================================
+         23 DISTINCT LUXURY DAILY THEMES (NO TWO DAYS SHARE THE SAME PALETTE)
+         ======================================================================== */
+      const DAILY_THEMES = [
+        { id: "day-01", name: "Day 1 · Royal Gold",        bg: "#040812", solid: "#0b1326", surf3: "#17274a", met: "#264078", glow: "#3b63b8", accent: "#d8a900", bright: "#f5c71a", text: "#f3f6fc", muted: "#93a4c3", light: false },
+        { id: "day-02", name: "Day 2 · Emerald Matrix",    bg: "#030e09", solid: "#081c13", surf3: "#143828", met: "#1f543d", glow: "#2e855f", accent: "#10b981", bright: "#34d399", text: "#ecfdf5", muted: "#86b8a2", light: false },
+        { id: "day-03", name: "Day 3 · Crimson Obsidian",  bg: "#0c0406", solid: "#1b0a0e", surf3: "#36151e", met: "#59202f", glow: "#9f2d47", accent: "#e11d48", bright: "#fb7185", text: "#fff1f2", muted: "#c99aa3", light: false },
+        { id: "day-04", name: "Day 4 · Cyber Amethyst",    bg: "#070410", solid: "#120b26", surf3: "#25174d", met: "#3f2780", glow: "#6d46d6", accent: "#a855f7", bright: "#c084fc", text: "#f5f3ff", muted: "#a99bc9", light: false },
+        { id: "day-05", name: "Day 5 · Solar Copper",      bg: "#0f0803", solid: "#1f1208", surf3: "#3b2412", met: "#633b1d", glow: "#a6622e", accent: "#ea580c", bright: "#fb923c", text: "#fff7ed", muted: "#c7a993", light: false },
+        { id: "day-06", name: "Day 6 · Sapphire Horizon",  bg: "#030b14", solid: "#08192c", surf3: "#103256", met: "#1a4d82", glow: "#2974c2", accent: "#0284c7", bright: "#38bdf8", text: "#f0f9ff", muted: "#8bb8d9", light: false },
+        { id: "day-07", name: "Day 7 · Rose Quartz",       bg: "#12050c", solid: "#220b17", surf3: "#40152b", met: "#662244", glow: "#a3366c", accent: "#db2777", bright: "#f472b6", text: "#fdf2f8", muted: "#cca3b8", light: false },
+        { id: "day-08", name: "Day 8 · Teal Abyss",        bg: "#031011", solid: "#071f21", surf3: "#0f3d40", met: "#185e63", glow: "#258f96", accent: "#0d9488", bright: "#2dd4bf", text: "#f0fdfa", muted: "#89bdb8", light: false },
+        { id: "day-09", name: "Day 9 · Amber Monarch",     bg: "#110a02", solid: "#211405", surf3: "#3d260b", met: "#633e12", glow: "#9c621d", accent: "#d97706", bright: "#fbbf24", text: "#fffbeb", muted: "#c9b589", light: false },
+        { id: "day-10", name: "Day 10 · Cobalt Electric",  bg: "#040714", solid: "#0a112b", surf3: "#142252", met: "#213882", glow: "#3457c9", accent: "#2563eb", bright: "#60a5fa", text: "#eff6ff", muted: "#93a8d4", light: false },
+        { id: "day-11", name: "Day 11 · Jade Imperial",    bg: "#041008", solid: "#092111", surf3: "#124022", met: "#1e6636", glow: "#2e9c53", accent: "#16a34a", bright: "#4ade80", text: "#f0fdf4", muted: "#8cc29e", light: false },
+        { id: "day-12", name: "Day 12 · Ruby Velvet",      bg: "#120405", solid: "#24080b", surf3: "#451016", met: "#6e1923", glow: "#ab2737", accent: "#dc2626", bright: "#f87171", text: "#fef2f2", muted: "#cfa0a4", light: false },
+        { id: "day-13", name: "Day 13 · Indigo Nebula",    bg: "#060514", solid: "#0f0d2b", surf3: "#1e1a52", met: "#302a82", glow: "#4c42c9", accent: "#4f46e5", bright: "#818cf8", text: "#eef2ff", muted: "#9ea2d4", light: false },
+        { id: "day-14", name: "Day 14 · Bronze Sovereign", bg: "#100905", solid: "#21140b", surf3: "#3d2616", met: "#633d23", glow: "#995f37", accent: "#b45309", bright: "#f59e0b", text: "#fffbeb", muted: "#c7ae97", light: false },
+        { id: "day-15", name: "Day 15 · Mint Aurora",      bg: "#03100d", solid: "#07211b", surf3: "#0f4034", met: "#186653", glow: "#269e81", accent: "#059669", bright: "#6ee7b7", text: "#ecfdf5", muted: "#8cc4b5", light: false },
+        { id: "day-16", name: "Day 16 · Coral Sunset",     bg: "#120605", solid: "#240d0a", surf3: "#451914", met: "#6e2820", glow: "#ab3f32", accent: "#ea580c", bright: "#fdba74", text: "#fff7ed", muted: "#cfa79e", light: false },
+        { id: "day-17", name: "Day 17 · Violet Crown",     bg: "#0b0412", solid: "#170926", surf3: "#2e124a", met: "#4a1d75", glow: "#732db5", accent: "#7c3aed", bright: "#a78bfa", text: "#f5f3ff", muted: "#b59ec9", light: false },
+        { id: "day-18", name: "Day 18 · Cyan Glacier",     bg: "#030e12", solid: "#071d24", surf3: "#0e3845", met: "#17596e", glow: "#2389ab", accent: "#0891b2", bright: "#22d3ee", text: "#ecfeff", muted: "#8bbcc7", light: false },
+        { id: "day-19", name: "Day 19 · Champagne Gold",   bg: "#100e06", solid: "#211d0d", surf3: "#3d3618", met: "#615627", glow: "#96853c", accent: "#ca8a04", bright: "#fde047", text: "#fefce8", muted: "#c7c099", light: false },
+        { id: "day-20", name: "Day 20 · Magenta Pulse",    bg: "#110410", solid: "#220821", surf3: "#421040", met: "#691966", glow: "#a3279e", accent: "#c026d3", bright: "#e879f9", text: "#fdf4ff", muted: "#c79ec5", light: false },
+        { id: "day-21", name: "Day 21 · Forest Emerald",   bg: "#050f06", solid: "#0b1f0d", surf3: "#163d19", met: "#246128", glow: "#38963e", accent: "#15803d", bright: "#86efac", text: "#f0fdf4", muted: "#93bd96", light: false },
+        { id: "day-22", name: "Day 22 · Gold Obsidian",    bg: "#0a0908", solid: "#171512", surf3: "#2e2923", met: "#4a4238", glow: "#756858", accent: "#eab308", bright: "#facc15", text: "#fafaf9", muted: "#b8b2a8", light: false },
+        { id: "day-23", name: "Day 23 · Arctic Platinum",  bg: "#eef2f7", solid: "#ffffff", surf3: "#e2e8f0", met: "#cbd5e1", glow: "#3b82f6", accent: "#0284c7", bright: "#0369a1", text: "#0f172a", muted: "#475569", light: true }
+      ];
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const bigint = parseInt(clean, 16);
+        return `${(bigint >> 16) & 255}, ${(bigint >> 8) & 255}, ${bigint & 255}`;
+      }
+
+      /* ========================================================================
+         14 HOURLY WINDOWS · 2 FIXED SESSIONS PER HOUR (:10–:20 & :25–:35) = 28 ROUNDS
+         ======================================================================== */
+      const SCHEDULED_SLOTS = [
+        { hour: 3,  window: "03:10–03:20 & 03:25–03:35 (3am)",   sessions: ["03:10–03:20", "03:25–03:35"], count: 2 },
+        { hour: 7,  window: "07:10–07:20 & 07:25–07:35 (7am)",   sessions: ["07:10–07:20", "07:25–07:35"], count: 2 },
+        { hour: 8,  window: "08:10–08:20 & 08:25–08:35 (8am)",   sessions: ["08:10–08:20", "08:25–08:35"], count: 2 },
+        { hour: 9,  window: "09:10–09:20 & 09:25–09:35 (9am)",   sessions: ["09:10–09:20", "09:25–09:35"], count: 2 },
+        { hour: 10, window: "10:10–10:20 & 10:25–10:35 (10am)",  sessions: ["10:10–10:20", "10:25–10:35"], count: 2 },
+        { hour: 11, window: "11:10–11:20 & 11:25–11:35 (11am)",  sessions: ["11:10–11:20", "11:25–11:35"], count: 2 },
+        { hour: 12, window: "12:10–12:20 & 12:25–12:35 (12pm)",  sessions: ["12:10–12:20", "12:25–12:35"], count: 2 },
+        { hour: 13, window: "13:10–13:20 & 13:25–13:35 (13pm)",  sessions: ["13:10–13:20", "13:25–13:35"], count: 2 },
+        { hour: 14, window: "14:10–14:20 & 14:25–14:35 (14pm)",  sessions: ["14:10–14:20", "14:25–14:35"], count: 2 },
+        { hour: 15, window: "15:10–15:20 & 15:25–15:35 (15pm)",  sessions: ["15:10–15:20", "15:25–15:35"], count: 2 },
+        { hour: 19, window: "19:10–19:20 & 19:25–19:35 (19pm)",  sessions: ["19:10–19:20", "19:25–19:35"], count: 2 },
+        { hour: 20, window: "20:10–20:20 & 20:25–20:35 (20pm)",  sessions: ["20:10–20:20", "20:25–20:35"], count: 2 },
+        { hour: 21, window: "21:10–21:20 & 21:25–21:35 (21pm)",  sessions: ["21:10–21:20", "21:25–21:35"], count: 2 },
+        { hour: 22, window: "22:10–22:20 & 22:25–22:35 (22pm)",  sessions: ["22:10–22:20", "22:25–22:35"], count: 2 }
+      ];
+
+      const DEFAULT_STOP_RULES = [
+        "Never chase a missed round outside scheduled :10–:20 and :25–:35 windows",
+        "Lock withdrawals immediately after hitting target threshold",
+        "Trigger 5-minute pause at the first sign of frustration or urgency",
+        "Respect the daily maximum 28-round cap without exception",
+        "Complete spoken End-of-Day review before closing the Vault"
+      ];
+
+      let toastTimer = null;
+      function showToast(message) {
+        const el = document.getElementById("toastMsg");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function fmtR(val) {
+        const num = Number(val || 0);
+        const sign = num < 0 ? "-" : "";
+        const [intPart, decPart] = Math.abs(num).toFixed(2).split(".");
+        return `${sign}R${intPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ")},${decPart}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ========================================================================
+         CELEBRATORY MULTI-BURST FIREWORKS ENGINE & CHIME
+         ======================================================================== */
+      const fwCanvas = document.getElementById("fireworksCanvas");
+      const fwCtx = fwCanvas ? fwCanvas.getContext("2d") : null;
+      let fwParticles = [];
+      let fwAnimating = false;
+
+      function resizeFireworksCanvas() {
+        if (!fwCanvas) return;
+        fwCanvas.width = window.innerWidth;
+        fwCanvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeFireworksCanvas);
+      resizeFireworksCanvas();
+
+      function playTickSparkleChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = [587.33, 880.0, 1174.66]; // D5, A5, D6 bright celebratory triad
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.065);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.09, ctx.currentTime + idx * 0.065 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.065 + 0.36);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + idx * 0.065);
+            osc.stop(ctx.currentTime + idx * 0.065 + 0.38);
+          });
+        } catch {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function launchFireworks(originX, originY) {
+        if (!fwCtx) return;
+        resizeFireworksCanvas();
+        const theme = DAILY_THEMES[state.activeDay] || DAILY_THEMES[0];
+        const palette = [theme.bright, theme.accent, "#22c55e", "#f5c71a", "#38bdf8", "#f472b6", "#ffffff"];
+
+        const bursts = [
+          { x: originX ?? fwCanvas.width * 0.5, y: originY ?? fwCanvas.height * 0.36, count: 65 },
+          { x: fwCanvas.width * (0.24 + Math.random() * 0.16), y: fwCanvas.height * (0.22 + Math.random() * 0.18), count: 55 },
+          { x: fwCanvas.width * (0.60 + Math.random() * 0.16), y: fwCanvas.height * (0.20 + Math.random() * 0.18), count: 55 }
+        ];
+
+        bursts.forEach((b, bIdx) => {
+          setTimeout(() => {
+            for (let i = 0; i < b.count; i++) {
+              const angle = (Math.PI * 2 * i) / b.count + (Math.random() - 0.5) * 0.25;
+              const speed = 2.4 + Math.random() * 6.8;
+              fwParticles.push({
+                x: b.x,
+                y: b.y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 1.2,
+                alpha: 1,
+                decay: 0.013 + Math.random() * 0.014,
+                size: 2.2 + Math.random() * 2.8,
+                color: palette[Math.floor(Math.random() * palette.length)],
+                trail: []
+              });
+            }
+            if (!fwAnimating) {
+              fwAnimating = true;
+              requestAnimationFrame(stepFireworks);
+            }
+          }, bIdx * 140);
+        });
+
+        playTickSparkleChime();
+      }
+
+      function stepFireworks() {
+        if (!fwCtx) return;
+        fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.trail.push({ x: p.x, y: p.y });
+          if (p.trail.length > 5) p.trail.shift();
+
+          p.vx *= 0.965;
+          p.vy = p.vy * 0.965 + 0.11; // gentle gravity
+          p.x += p.vx;
+          p.y += p.vy;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+
+          fwCtx.save();
+          fwCtx.globalAlpha = Math.max(0, p.alpha);
+          if (p.trail.length > 1) {
+            fwCtx.beginPath();
+            fwCtx.moveTo(p.trail[0].x, p.trail[0].y);
+            for (let t = 1; t < p.trail.length; t++) {
+              fwCtx.lineTo(p.trail[t].x, p.trail[t].y);
+            }
+            fwCtx.strokeStyle = p.color;
+            fwCtx.lineWidth = p.size * 0.75;
+            fwCtx.stroke();
+          }
+
+          fwCtx.beginPath();
+          fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          fwCtx.fillStyle = p.color;
+          fwCtx.shadowBlur = 12;
+          fwCtx.shadowColor = p.color;
+          fwCtx.fill();
+          fwCtx.restore();
+        }
+
+        if (fwParticles.length > 0) {
+          requestAnimationFrame(stepFireworks);
+        } else {
+          fwAnimating = false;
+          fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        }
+      }
+
+      /* ========================================================================
+         STATE CREATION & MIGRATION
+         ======================================================================== */
+      function createDayRecord(roundsCount) {
+        return {
+          rounds: Array(roundsCount).fill(false),
+          roundSignatures: Array(roundsCount).fill(null),
+          extraRecorded: 0,
+          withdrawn: 0,
+          withdrawCount: 0,
+          rulesChecked: Array(DEFAULT_STOP_RULES.length).fill(false),
+          difficultiesNote: "",
+          spendingsNote: "",
+          spendingAmount: 0
+        };
+      }
+
+      function defaultState() {
+        return {
+          activeWorkspace: "desk",
+          activeDay: 0,
+          startDate: "2026-11-27",
+          roundsPerDay: LOCKED_ROUNDS_PER_DAY,
+          hoursPerDay: LOCKED_HOURS_PER_DAY,
+          phoneName: "Thabani",
+          theme: "day-01",
+          autoDailyTheme: true,
+          photoMode: "both",
+          photoOpacity: 36,
+          customPhotoDataUrl: null,
+          waPhone: "0721182551",
+          waAutoEnabled: true,
+          days: Array.from({ length: TOTAL_DAYS }, () => createDayRecord(LOCKED_ROUNDS_PER_DAY)),
+          transactions: [],
+          limits: { maxRounds: LOCKED_ROUNDS_PER_DAY, maxWithdrawals: 3, minWithdrawPct: 30 },
+          allocation: { vault: 50, withdraw: 30, desk: 20 },
+          reminder: null
+        };
+      }
+
+      let state = loadState();
+      let reminderTimeout = null;
+      let pauseInterval = null;
+      let lastMinuteSlotKey = "";
+
+      function loadState() {
+        try {
+          let raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            for (const legacyKey of LEGACY_KEYS) {
+              raw = localStorage.getItem(legacyKey);
+              if (raw) break;
+            }
+          }
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.days) || parsed.days.length !== TOTAL_DAYS) return defaultState();
+          const merged = { ...defaultState(), ...parsed };
+          if (!merged.phoneName || !merged.phoneName.trim()) merged.phoneName = "Thabani";
+          if (typeof merged.autoDailyTheme !== "boolean") merged.autoDailyTheme = true;
+          return merged;
+        } catch {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error("Storage save failed:", err);
+        }
+      }
+
+      /* ========================================================================
+         23-DAY UNIQUE THEME ENGINE
+         ======================================================================== */
+      function populateThemeSelect() {
+        const sel = document.getElementById("themeSelect");
+        if (!sel) return;
+        sel.innerHTML = DAILY_THEMES.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+      }
+
+      function applyTheme(themeIdOrDayIdx, isDaySync = false) {
+        let themeObj = DAILY_THEMES[state.activeDay] || DAILY_THEMES[0];
+        if (!isDaySync && typeof themeIdOrDayIdx === "string") {
+          const found = DAILY_THEMES.find(t => t.id === themeIdOrDayIdx);
+          if (found) themeObj = found;
+        } else if (typeof themeIdOrDayIdx === "number") {
+          themeObj = DAILY_THEMES[themeIdOrDayIdx] || DAILY_THEMES[0];
+        }
+
+        state.theme = themeObj.id;
+        const root = document.documentElement;
+        const isLight = !!themeObj.light;
+        document.body.classList.toggle("is-light-theme", isLight);
+
+        const solidRgb = hexToRgb(themeObj.solid);
+        const surf2Rgb = hexToRgb(themeObj.surf3);
+        const glowRgb = hexToRgb(themeObj.glow);
+        const accentRgb = hexToRgb(themeObj.accent);
+
+        root.style.setProperty("--bg", themeObj.bg);
+        root.style.setProperty("--surface", isLight ? "rgba(255, 255, 255, 0.93)" : `rgba(${solidRgb}, 0.87)`);
+        root.style.setProperty("--surface-solid", themeObj.solid);
+        root.style.setProperty("--surface-2", isLight ? "#f8fafc" : `rgba(${surf2Rgb}, 0.72)`);
+        root.style.setProperty("--surface-3", themeObj.surf3);
+        root.style.setProperty("--metallic", themeObj.met);
+        root.style.setProperty("--metallic-glow", themeObj.glow);
+        root.style.setProperty("--border", isLight ? "#cbd5e1" : `rgba(${glowRgb}, 0.36)`);
+        root.style.setProperty("--border-strong", isLight ? themeObj.accent : `rgba(${accentRgb}, 0.55)`);
+        root.style.setProperty("--gold", themeObj.accent);
+        root.style.setProperty("--gold-bright", themeObj.bright);
+        root.style.setProperty("--gold-soft", `rgba(${accentRgb}, 0.16)`);
+        root.style.setProperty("--text", themeObj.text);
+        root.style.setProperty("--muted", themeObj.muted);
+        root.style.setProperty("--btn-gold-text", isLight ? "#ffffff" : "#070b14");
+
+        if (isLight) {
+          root.style.setProperty("--bg-grad", "radial-gradient(circle at 85% -10%, #dbeafe 0%, #f1f5f9 50%, #eef2f7 100%)");
+          root.style.setProperty("--hero-grad", "linear-gradient(125deg, #ffffff 0%, #f1f5f9 60%, #e0f2fe 100%)");
+          root.style.setProperty("--thead-grad", "linear-gradient(180deg, #0f172a, #1e293b)");
+        } else {
+          root.style.setProperty("--bg-grad", `radial-gradient(circle at 85% -10%, ${themeObj.surf3} 0%, ${themeObj.solid} 48%, ${themeObj.bg} 100%)`);
+          root.style.setProperty("--hero-grad", `linear-gradient(125deg, rgba(${hexToRgb(themeObj.bg)}, 0.96) 0%, rgba(${solidRgb}, 0.92) 55%, rgba(${hexToRgb(themeObj.met)}, 0.58) 100%)`);
+          root.style.setProperty("--thead-grad", `linear-gradient(180deg, ${themeObj.surf3}, ${themeObj.solid})`);
+        }
+
+        const sel = document.getElementById("themeSelect");
+        if (sel) sel.value = themeObj.id;
+
+        const chip = document.getElementById("activeDayThemeChip");
+        if (chip) chip.textContent = `Palette: ${themeObj.name}`;
+      }
+
+      /* ========================================================================
+         DUAL-WORKSPACE SWITCHING & COLLAPSIBLE SETTINGS
+         ======================================================================== */
+      function setActiveWorkspace(ws) {
+        const target = ws === "analytics" ? "analytics" : "desk";
+        state.activeWorkspace = target;
+        document.querySelectorAll(".workspace-btn").forEach(btn => {
+          const isMatch = btn.dataset.workspace === target;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
+        });
+        document.getElementById("view-desk").classList.toggle("active", target === "desk");
+        document.getElementById("view-analytics").classList.toggle("active", target === "analytics");
+        saveState();
+      }
+
+      document.querySelectorAll(".workspace-btn").forEach(btn => {
+        btn.addEventListener("click", () => setActiveWorkspace(btn.dataset.workspace));
+      });
+
+      const settingsDrawer = document.getElementById("settingsDrawer");
+      const toggleSettingsBtn = document.getElementById("toggleSettingsBtn");
+      toggleSettingsBtn.addEventListener("click", () => {
+        const isCollapsed = settingsDrawer.classList.toggle("collapsed");
+        toggleSettingsBtn.setAttribute("aria-expanded", String(!isCollapsed));
+        toggleSettingsBtn.textContent = isCollapsed ? "Configure & Tools ▾" : "Hide Tools ▴";
+      });
+
+      /* ========================================================================
+         WHATSAPP AUTOMATION
+         ======================================================================== */
+      function formatIntlWhatsAppNumber(rawPhone) {
+        const digits = String(rawPhone || "0721182551").replace(/\D/g, "");
+        if (!digits) return "27721182551";
+        if (digits.startsWith("0") && digits.length === 10) return "27" + digits.slice(1);
+        if (digits.startsWith("27")) return digits;
+        return digits;
+      }
+
+      function updateWhatsAppBadge() {
+        const badge = document.getElementById("pillWhatsAppStatus");
+        const num = (state.waPhone || "0721182551").trim() || "0721182551";
+        if (badge) {
+          badge.textContent = state.waAutoEnabled ? `WA Auto-Notify: ON (${num})` : `WA Auto-Notify: OFF (${num})`;
+          badge.style.opacity = state.waAutoEnabled ? "1" : "0.65";
+        }
+      }
+
+      function sendWhatsAppRoundNotification(roundLabel, amountMade, sessionLabel, signature) {
+        if (!state.waAutoEnabled) return;
+        const intlPhone = formatIntlWhatsAppNumber(state.waPhone);
+        const dates = getCalendarDates();
+        const dayNum = state.activeDay + 1;
+        const tickedCount = getDayTickedCount(state.activeDay);
+        const totalToday = fmtR(getDayTickedAmount(state.activeDay));
+        const remainingToday = fmtR(Math.max(0, +(getDayTarget(state.activeDay) - getDayTickedAmount(state.activeDay)).toFixed(2)));
+        const lines = [
+          `*THE VAULT — SESSION TICKED & LOCKED*`,
+          `Date: Day ${dayNum} (${dates[state.activeDay]})`,
+          `Session Window: ${sessionLabel}`,
+          `Round: ${roundLabel}`,
+          `Amount Made: *${fmtR(amountMade)}*`,
+          `Today Total: *${totalToday}* (${tickedCount}/${state.roundsPerDay} rounds)`,
+          `Remaining Target: ${remainingToday}`,
+          `Device: ${getPhoneName()}`
+        ];
+        if (signature) lines.push(`Ref: ${signature}`);
+        const url = `https://wa.me/${intlPhone}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function sendWhatsAppDaySummary() {
+        const intlPhone = formatIntlWhatsAppNumber(state.waPhone);
+        const dates = getCalendarDates();
+        const dayNum = state.activeDay + 1;
+        const tickedCount = getDayTickedCount(state.activeDay);
+        const totalToday = fmtR(getDayTickedAmount(state.activeDay));
+        const targetToday = fmtR(getDayTarget(state.activeDay));
+        const dRec = state.days[state.activeDay];
+        const summaryLines = [
+          `*THE VAULT — DAY ${dayNum} SUMMARY*`,
+          `Date: ${dates[state.activeDay]}`,
+          `Rounds Ticked: ${tickedCount}/${state.roundsPerDay}`,
+          `Amount Made Today: *${totalToday}*`,
+          `Daily Target: ${targetToday}`
+        ];
+        if ((dRec.spendingAmount || 0) > 0 || (dRec.spendingsNote || "").trim()) {
+          summaryLines.push(`Spendings: *${fmtR(dRec.spendingAmount || 0)}*${(dRec.spendingsNote || "").trim() ? " — " + dRec.spendingsNote.trim() : ""}`);
+        }
+        if ((dRec.difficultiesNote || "").trim()) {
+          summaryLines.push(`Difficulties: ${dRec.difficultiesNote.trim()}`);
+        }
+        summaryLines.push(`Device: ${getPhoneName()}`);
+        const url = `https://wa.me/${intlPhone}?text=${encodeURIComponent(summaryLines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      /* ========================================================================
+         CORE CALCULATIONS & DATA HELPERS
+         ======================================================================== */
+      function syncRounds() {
+        state.roundsPerDay = LOCKED_ROUNDS_PER_DAY;
+        state.hoursPerDay = LOCKED_HOURS_PER_DAY;
+        if (state.limits) state.limits.maxRounds = LOCKED_ROUNDS_PER_DAY;
+        state.days.forEach(d => {
+          const cur = Array.isArray(d.rounds) ? d.rounds : [];
+          if (cur.length < LOCKED_ROUNDS_PER_DAY) d.rounds = cur.concat(Array(LOCKED_ROUNDS_PER_DAY - cur.length).fill(false));
+          else if (cur.length > LOCKED_ROUNDS_PER_DAY) d.rounds = cur.slice(0, LOCKED_ROUNDS_PER_DAY);
+
+          const sigs = Array.isArray(d.roundSignatures) ? d.roundSignatures : [];
+          if (sigs.length < LOCKED_ROUNDS_PER_DAY) d.roundSignatures = sigs.concat(Array(LOCKED_ROUNDS_PER_DAY - sigs.length).fill(null));
+          else if (sigs.length > LOCKED_ROUNDS_PER_DAY) d.roundSignatures = sigs.slice(0, LOCKED_ROUNDS_PER_DAY);
+
+          if (!Array.isArray(d.rulesChecked) || d.rulesChecked.length !== DEFAULT_STOP_RULES.length) {
+            d.rulesChecked = Array(DEFAULT_STOP_RULES.length).fill(false);
+          }
+          if (typeof d.difficultiesNote !== "string") d.difficultiesNote = "";
+          if (typeof d.spendingsNote !== "string") d.spendingsNote = "";
+          if (typeof d.spendingAmount !== "number" || Number.isNaN(d.spendingAmount)) d.spendingAmount = Number(d.spendingAmount) || 0;
+        });
+      }
+
+      function getCalendarDates() {
+        const parts = (state.startDate || "2026-11-27").split("-").map(Number);
+        const base = new Date(parts[0] || 2026, (parts[1] || 11) - 1, parts[2] || 27);
+        return Array.from({ length: TOTAL_DAYS }, (_, i) =>
+          new Date(base.getFullYear(), base.getMonth(), base.getDate() + i).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+        );
+      }
+
+      function getShortDate(dayIndex) {
+        const parts = (state.startDate || "2026-11-27").split("-").map(Number);
+        const base = new Date(parts[0] || 2026, (parts[1] || 11) - 1, parts[2] || 27);
+        return new Date(base.getFullYear(), base.getMonth(), base.getDate() + dayIndex).toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+      }
+
+      function getBaseRate(i) {
+        const rawBase = DAY_BASE_RATES[i] ?? DAY_BASE_RATES[DAY_BASE_RATES.length - 1];
+        return +(rawBase).toFixed(2);
+      }
+      function getPerRoundRate(i) { return +(getBaseRate(i) * 2).toFixed(2); }
+      function getDayTickedCount(i) { return (state.days[i].rounds || []).filter(Boolean).length; }
+      function getDayTickedAmount(i) { return +(getDayTickedCount(i) * getPerRoundRate(i) + (state.days[i].extraRecorded || 0)).toFixed(2); }
+      function getDayTarget(i) { return +(state.roundsPerDay * getPerRoundRate(i)).toFixed(2); }
+
+      function buildProjectionRows() {
+        const dates = getCalendarDates();
+        let cumBalance = STARTING_REF;
+        return Array.from({ length: TOTAL_DAYS }, (_, idx) => {
+          const base = getBaseRate(idx);
+          const perRound = getPerRoundRate(idx);
+          const target = getDayTarget(idx);
+          const tickedCount = getDayTickedCount(idx);
+          const isRest = idx === REST_DAY_INDEX;
+          const reached = state.roundsPerDay > 0 && tickedCount >= state.roundsPerDay;
+          cumBalance = +(cumBalance + target).toFixed(2);
+          return { dayIndex: idx, dayNum: idx + 1, dateStr: dates[idx], base, perRound, target, tickedCount, cumBalance, isRest, reached };
+        });
+      }
+
+      /* ========================================================================
+         VOICE SYNTHESIS, VOICE RECOGNITION, REMINDERS & EMERGENCY PAUSE
+         ======================================================================== */
+      function speak(text) {
+        const fb = document.getElementById("voiceFeedback");
+        if (fb) fb.textContent = text;
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        }
+      }
+
+      const pauseOverlay = document.getElementById("pauseOverlay");
+      const pauseClock = document.getElementById("pauseClock");
+      const breathPrompt = document.getElementById("breathPrompt");
+      const pauseStepText = document.getElementById("pauseStepText");
+
+      function startEmergencyPause() {
+        clearInterval(pauseInterval);
+        let secondsLeft = 300;
+        pauseOverlay.classList.remove("hidden");
+        speak("Emergency pause started. Five minutes of emotional reset.");
+        const tickPause = () => {
+          const m = Math.floor(secondsLeft / 60);
+          const s = secondsLeft % 60;
+          pauseClock.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+          breathPrompt.textContent = ((300 - secondsLeft) % 8) < 4 ? "INHALE" : "EXHALE";
+          pauseStepText.textContent = secondsLeft > 200
+            ? "Phase 1 (5:00–3:20): Physical stop. Step away from impulsive decisions."
+            : secondsLeft > 100
+              ? "Phase 2 (3:20–1:40): Check your Stop-Rules and protect withdrawn money."
+              : "Phase 3 (1:40–0:00): Decide calmly whether to resume or stop for today.";
+          if (secondsLeft <= 0) {
+            clearInterval(pauseInterval);
+            speak("Five-minute reset complete.");
+          }
+          secondsLeft--;
+        };
+        tickPause();
+        pauseInterval = setInterval(tickPause, 1000);
+      }
+
+      document.getElementById("emergencyPauseBtn").addEventListener("click", startEmergencyPause);
+      document.getElementById("rulesPauseBtn").addEventListener("click", startEmergencyPause);
+      document.getElementById("endPauseBtn").addEventListener("click", () => {
+        clearInterval(pauseInterval);
+        pauseOverlay.classList.add("hidden");
+      });
+
+      function scheduleReminder(mins, label) {
+        clearTimeout(reminderTimeout);
+        state.reminder = { triggerAt: Date.now() + mins * 60000, label };
+        saveState();
+        speak(`Reminder set for ${mins} minutes: ${label}`);
+        showToast(`Withdrawal reminder armed for ${mins} min`);
+        armReminder();
+      }
+
+      function armReminder() {
+        clearTimeout(reminderTimeout);
+        if (!state.reminder) return;
+        reminderTimeout = setTimeout(() => {
+          speak(`Withdrawal reminder due: ${state.reminder.label}`);
+          showToast(`Reminder Due: ${state.reminder.label}`);
+          state.reminder = null;
+          saveState();
+        }, Math.max(500, state.reminder.triggerAt - Date.now()));
+      }
+
+      document.getElementById("setWithdrawRemBtn").addEventListener("click", () => {
+        const mins = parseInt(document.getElementById("remMinutesInput").value, 10) || 15;
+        scheduleReminder(mins, "Move unwithdrawn gains to protected vault");
+      });
+
+      function speakSummary() {
+        const rows = buildProjectionRows();
+        speak(`Day ${state.activeDay + 1}. Amount ticked today is ${fmtR(getDayTickedAmount(state.activeDay))}. Projected cumulative balance on Day ${TOTAL_DAYS} is ${fmtR(rows[rows.length - 1].cumBalance)}.`);
+      }
+      document.getElementById("voiceSpeakBtn").addEventListener("click", speakSummary);
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const voiceListenBtn = document.getElementById("voiceListenBtn");
+      if (SpeechRec) {
+        const rec = new SpeechRec();
+        rec.lang = "en-US";
+        rec.onstart = () => { voiceListenBtn.textContent = "Listening..."; };
+        rec.onend = () => { voiceListenBtn.textContent = "Voice Command"; };
+        rec.onresult = ev => {
+          const cmd = ev.results[0][0].transcript.toLowerCase();
+          if (cmd.includes("pause") || cmd.includes("stop") || cmd.includes("emergency")) startEmergencyPause();
+          else if (cmd.includes("withdraw")) {
+            const m = cmd.match(/(\d+)/);
+            scheduleReminder(m ? parseInt(m[1], 10) : 15, "Voice withdrawal reminder");
+          } else {
+            speakSummary();
+          }
+        };
+        voiceListenBtn.addEventListener("click", () => rec.start());
+      } else {
+        voiceListenBtn.disabled = true;
+        voiceListenBtn.textContent = "Voice N/A";
+      }
+
+      /* ========================================================================
+         SETTINGS, THEME & DAY EVENT HANDLERS
+         ======================================================================== */
+      const daySelect = document.getElementById("daySelect");
+      function renderDaySelect() {
+        daySelect.innerHTML = getCalendarDates().map((dt, i) => `<option value="${i}">Day ${i + 1} · ${dt}</option>`).join("");
+        daySelect.value = String(state.activeDay);
+      }
+
+      function selectDay(dayIndex) {
+        state.activeDay = Math.max(0, Math.min(TOTAL_DAYS - 1, Number(dayIndex) || 0));
+        daySelect.value = String(state.activeDay);
+        document.getElementById("resetConfirmStrip").classList.remove("show");
+        if (state.autoDailyTheme) {
+          applyTheme(state.activeDay, true);
+        }
+        saveState();
+        renderAll();
+      }
+
+      daySelect.addEventListener("change", () => selectDay(daySelect.value));
+
+      document.getElementById("startDateInput").addEventListener("change", e => {
+        if (e.target.value) {
+          state.startDate = e.target.value;
+          saveState();
+          renderDaySelect();
+          renderAll();
+        }
+      });
+
+      document.getElementById("phoneNameInput").addEventListener("input", e => {
+        state.phoneName = e.target.value;
+        saveState();
+        updateLiveClockAndDevice();
+      });
+
+      document.getElementById("waPhoneInput").addEventListener("input", e => {
+        state.waPhone = e.target.value;
+        saveState();
+        updateWhatsAppBadge();
+      });
+
+      document.getElementById("waAutoToggle").addEventListener("change", e => {
+        state.waAutoEnabled = e.target.checked;
+        saveState();
+        updateWhatsAppBadge();
+      });
+
+      document.getElementById("autoDailyThemeToggle").addEventListener("change", e => {
+        state.autoDailyTheme = e.target.checked;
+        if (state.autoDailyTheme) {
+          applyTheme(state.activeDay, true);
+          showToast(`Auto-Daily Theme ON: ${DAILY_THEMES[state.activeDay].name}`);
+        }
+        saveState();
+        renderCalendar();
+      });
+
+      document.getElementById("themeSelect").addEventListener("change", e => {
+        applyTheme(e.target.value, false);
+        saveState();
+      });
+
+      document.getElementById("waSendSummaryBtn").addEventListener("click", sendWhatsAppDaySummary);
+      document.getElementById("testFireworksBtn").addEventListener("click", () => launchFireworks());
+
+      /* ========================================================================
+         INTERFACE PICTURE & FULL-SCREEN BACKDROP CONTROLS
+         ======================================================================== */
+      const DEFAULT_PHOTO_SRC = "1000045612.jpg";
+
+      function applyPhotoSettings() {
+        const mode = ["both", "backdrop-only", "hero-only"].includes(state.photoMode) ? state.photoMode : "both";
+        const opacityPct = Math.max(10, Math.min(85, Number(state.photoOpacity) || 36));
+        state.photoMode = mode;
+        state.photoOpacity = opacityPct;
+
+        document.body.classList.remove("mode-both", "mode-backdrop-only", "mode-hero-only");
+        document.body.classList.add(`mode-${mode}`);
+        document.documentElement.style.setProperty("--bg-photo-opacity", (opacityPct / 100).toFixed(2));
+
+        const src = state.customPhotoDataUrl || DEFAULT_PHOTO_SRC;
+        const bgEl = document.getElementById("vaultBgPhoto");
+        const heroImg = document.getElementById("heroPortraitImg");
+        if (bgEl) bgEl.style.backgroundImage = `url("${src.replace(/"/g, '\\"')}")`;
+        if (heroImg && heroImg.getAttribute("src") !== src) heroImg.src = src;
+
+        const modeSel = document.getElementById("photoModeSelect");
+        const opRange = document.getElementById("photoOpacityRange");
+        const opLabel = document.getElementById("photoOpacityVal");
+        if (modeSel) modeSel.value = mode;
+        if (opRange) opRange.value = String(opacityPct);
+        if (opLabel) opLabel.textContent = `${opacityPct}%`;
+      }
+
+      document.getElementById("photoModeSelect").addEventListener("change", e => {
+        state.photoMode = e.target.value;
+        applyPhotoSettings();
+        saveState();
+      });
+
+      document.getElementById("photoOpacityRange").addEventListener("input", e => {
+        state.photoOpacity = Number(e.target.value) || 36;
+        applyPhotoSettings();
+        saveState();
+      });
+
+      const photoUploadInput = document.getElementById("photoUploadInput");
+      document.getElementById("changePhotoBtn").addEventListener("click", () => photoUploadInput.click());
+      document.getElementById("heroPortraitFrame").addEventListener("click", () => photoUploadInput.click());
+
+      photoUploadInput.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.customPhotoDataUrl = ev.target.result;
+          applyPhotoSettings();
+          saveState();
+          showToast("Interface & backdrop picture updated.");
+        };
+        reader.readAsDataURL(file);
+        photoUploadInput.value = "";
+      });
+
+      document.getElementById("resetPhotoBtn").addEventListener("click", () => {
+        state.customPhotoDataUrl = null;
+        state.photoMode = "both";
+        state.photoOpacity = 36;
+        applyPhotoSettings();
+        saveState();
+        showToast("Restored default Legacy Vision picture.");
+      });
+
+      /* ========================================================================
+         INLINE RESET CONFIRMATION FOR LOCKED DAY ROUNDS
+         ======================================================================== */
+      const resetConfirmStrip = document.getElementById("resetConfirmStrip");
+      const resetConfirmText = document.getElementById("resetConfirmText");
+
+      document.getElementById("untickDayBtn").addEventListener("click", () => {
+        const ticked = getDayTickedCount(state.activeDay);
+        if (ticked === 0) {
+          showToast(`Day ${state.activeDay + 1} has no ticked rounds to reset.`);
+          return;
+        }
+        resetConfirmText.textContent = `Unlock and reset all ${ticked} locked round(s) for Day ${state.activeDay + 1}?`;
+        resetConfirmStrip.classList.add("show");
+      });
+
+      document.getElementById("cancelResetDayBtn").addEventListener("click", () => {
+        resetConfirmStrip.classList.remove("show");
+      });
+
+      document.getElementById("confirmResetDayBtn").addEventListener("click", () => {
+        state.days[state.activeDay].rounds = state.days[state.activeDay].rounds.map(() => false);
+        state.days[state.activeDay].roundSignatures = state.days[state.activeDay].roundSignatures.map(() => null);
+        resetConfirmStrip.classList.remove("show");
+        saveState();
+        renderAll();
+        checkLimits(false);
+        showToast(`Day ${state.activeDay + 1} unlocked and reset.`);
+      });
+
+      document.getElementById("printPageBtn").addEventListener("click", () => window.print());
+
+      document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+        const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `the-vault-v21-unified-23day-900start-day-${state.activeDay + 1}.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Standalone HTML snapshot downloaded.");
+      });
+
+      /* ========================================================================
+         LEDGER, ALLOCATION & GUARDRAILS
+         ======================================================================== */
+      document.getElementById("addTxBtn").addEventListener("click", () => {
+        const type = document.getElementById("txType").value;
+        const amount = parseFloat(document.getElementById("txAmount").value);
+        const note = document.getElementById("txNote").value.trim() || (type === "recorded" ? "Extra session gain" : "Vault withdrawal");
+        if (!amount || amount <= 0) {
+          showToast("Enter a valid positive Rand amount.");
+          return;
+        }
+        const d = state.days[state.activeDay];
+        if (type === "recorded") {
+          d.extraRecorded = +((d.extraRecorded || 0) + amount).toFixed(2);
+        } else {
+          d.withdrawn = +((d.withdrawn || 0) + amount).toFixed(2);
+          d.withdrawCount += 1;
+        }
+        state.transactions.unshift({ day: state.activeDay + 1, date: getShortDate(state.activeDay), type, amount, note });
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txNote").value = "";
+        saveState();
+        renderAll();
+        checkLimits(true);
+        showToast(`${type === "recorded" ? "Recorded" : "Withdrawn"} ${fmtR(amount)}`);
+      });
+
+      ["allocVault", "allocWithdraw", "allocDesk"].forEach(id =>
+        document.getElementById(id).addEventListener("input", () => {
+          state.allocation = {
+            vault: Number(document.getElementById("allocVault").value) || 0,
+            withdraw: Number(document.getElementById("allocWithdraw").value) || 0,
+            desk: Number(document.getElementById("allocDesk").value) || 0
+          };
+          saveState();
+          renderLedger();
+        })
+      );
+
+      document.getElementById("saveLimitsBtn").addEventListener("click", () => {
+        state.limits = {
+          maxRounds: LOCKED_ROUNDS_PER_DAY,
+          maxWithdrawals: Number(document.getElementById("limitWithdrawsInput").value) || 3,
+          minWithdrawPct: Number(document.getElementById("minWithdrawPctInput").value) || 30
+        };
+        saveState();
+        renderAll();
+        checkLimits(true);
+        showToast("Daily limits & guardrails updated.");
+      });
+
+      function checkLimits(announce = false) {
+        const d = state.days[state.activeDay];
+        const done = getDayTickedCount(state.activeDay);
+        const rec = getDayTickedAmount(state.activeDay);
+        const warnings = [];
+        if (done >= state.limits.maxRounds) warnings.push(`Daily round cap reached (${done}/${state.limits.maxRounds} rounds).`);
+        if (d.withdrawCount >= state.limits.maxWithdrawals) warnings.push(`Daily withdrawal limit reached (${d.withdrawCount}/${state.limits.maxWithdrawals}).`);
+        if (rec > 0 && ((d.withdrawn / rec) * 100) < state.limits.minWithdrawPct) warnings.push(`Withdrawal protection alert: below ${state.limits.minWithdrawPct}% target.`);
+        const banner = document.getElementById("limitWarningBanner");
+        if (warnings.length) {
+          banner.textContent = "GUARDRAIL ALERT: " + warnings.join(" ");
+          banner.classList.add("show");
+          if (announce) speak(warnings[0]);
+        } else {
+          banner.classList.remove("show");
+        }
+      }
+
+      /* ========================================================================
+         LIVE CLOCK, SIGNATURES & HOURLY EXECUTION RENDERING
+         ======================================================================== */
+      function getPhoneName() {
+        const custom = (state.phoneName || "").trim();
+        return custom || "Thabani";
+      }
+
+      function buildTickSignature(roundNum, sessionTime) {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("en-GB", { hour12: false });
+        const tzMatch = now.toTimeString().match(/\(([A-Z0-9+:-]+)\)/);
+        const tzLabel = tzMatch ? tzMatch[1] : "LOCAL";
+        const shortHash = Math.abs(
+          Array.from(`${getPhoneName()}|${now.toISOString()}|${roundNum}|${sessionTime}`)
+            .reduce((h, ch) => ((h << 5) - h + ch.charCodeAt(0)) | 0, 0)
+        ).toString(16).toUpperCase().padStart(6, "0").slice(0, 6);
+        return `S${roundNum} (${sessionTime}) · ${timeStr} ${tzLabel} · ${getPhoneName()} [#${shortHash}]`;
+      }
+
+      function getCurrentHourlyWindowStatus(now = new Date()) {
+        const mins = now.getMinutes();
+        const curHour = now.getHours();
+        const hh = String(curHour).padStart(2, "0");
+        if (mins >= 10 && mins <= 20) {
+          return { isOpen: true, activeSession: 1, label: `OPEN NOW: ${hh}:10–${hh}:20 (Session 1)` };
+        }
+        if (mins >= 25 && mins <= 35) {
+          return { isOpen: true, activeSession: 2, label: `OPEN NOW: ${hh}:25–${hh}:35 (Session 2)` };
+        }
+        if (mins < 10) {
+          return { isOpen: false, activeSession: 0, label: `Next: ${hh}:10–${hh}:20 (in ${10 - mins}m)` };
+        }
+        if (mins < 25) {
+          return { isOpen: false, activeSession: 0, label: `Next: ${hh}:25–${hh}:35 (in ${25 - mins}m)` };
+        }
+        const nextHour = String((curHour + 1) % 24).padStart(2, "0");
+        return { isOpen: false, activeSession: 0, label: `Next: ${nextHour}:10–${nextHour}:20 (in ${70 - mins}m)` };
+      }
+
+      function updateLiveClockAndDevice() {
+        const now = new Date();
+        const clockEl = document.getElementById("pillLiveClock");
+        const devEl = document.getElementById("pillDeviceName");
+        const winEl = document.getElementById("pillSessionWindow");
+        const capEl = document.getElementById("clockCaption");
+        const winStatus = getCurrentHourlyWindowStatus(now);
+
+        if (clockEl) clockEl.textContent = `Live: ${now.toLocaleTimeString("en-GB", { hour12: false })}`;
+        if (devEl) devEl.textContent = `Phone: ${getPhoneName()}`;
+        if (winEl) {
+          winEl.textContent = winStatus.label;
+          winEl.classList.toggle("open-now", winStatus.isOpen);
+        }
+        if (capEl) {
+          const dates = getCalendarDates();
+          capEl.textContent = `Selected date: ${dates[state.activeDay]} · Live clock: ${now.toLocaleTimeString("en-GB", { hour12: false })} · Every-hour windows: :10–:20 & :25–:35 · Ticked rounds lock automatically · Phone: ${getPhoneName()}.`;
+        }
+
+        const slotKey = `${now.getHours()}:${winStatus.activeSession}`;
+        if (slotKey !== lastMinuteSlotKey) {
+          lastMinuteSlotKey = slotKey;
+          renderHourlyAndSummary();
+        }
+      }
+
+      function renderHourlyAndSummary() {
+        const now = new Date();
+        const curHour = now.getHours();
+        const winStatus = getCurrentHourlyWindowStatus(now);
+        const dates = getCalendarDates();
+        const d = state.days[state.activeDay];
+        const rpd = state.roundsPerDay;
+        const hrs = state.hoursPerDay;
+        const perRound = getPerRoundRate(state.activeDay);
+        const target = getDayTarget(state.activeDay);
+        const tickedCount = getDayTickedCount(state.activeDay);
+        const tickedAmt = getDayTickedAmount(state.activeDay);
+        const remainingAmt = Math.max(0, +(target - tickedAmt).toFixed(2));
+        const finalBal = buildProjectionRows().slice(-1)[0].cumBalance;
+        const pct = Math.min(100, Math.round((tickedCount / rpd) * 100));
+
+        document.getElementById("heroSubtitle").textContent = `${rpd} rounds/day across ${hrs} hourly windows (2 fixed sessions/hr: :10–:20 & :25–:35) · R900 starting balance · Day 1 base ${fmtR(getBaseRate(0))} / per round ${fmtR(getPerRoundRate(0))}`;
+        document.getElementById("pillRoundsSummary").textContent = `${tickedCount}/${rpd} rounds ticked`;
+        document.getElementById("pillFinalBalance").textContent = `Final Projected: ${fmtR(finalBal)}`;
+        document.getElementById("deskDayHeading").textContent = `Day ${state.activeDay + 1} · ${dates[state.activeDay]}`;
+        document.getElementById("deskRoundsCounter").textContent = `${tickedCount}/${rpd} rounds ticked`;
+        document.getElementById("deskCompletionPct").textContent = `${pct}% Complete`;
+        document.getElementById("deskProgressBar").style.width = `${pct}%`;
+
+        document.getElementById("boxPerRound").textContent = fmtR(perRound);
+        document.getElementById("boxTargetRemaining").textContent = fmtR(remainingAmt);
+        document.getElementById("boxAmountTicked").textContent = fmtR(tickedAmt);
+
+        const hoursGrid = document.getElementById("hoursGrid");
+        hoursGrid.innerHTML = "";
+        let cursor = 0;
+
+        SCHEDULED_SLOTS.forEach(slot => {
+          const roundIndices = [];
+          for (let i = 0; i < slot.count && cursor < rpd; i++) roundIndices.push(cursor++);
+          const slotTicked = roundIndices.filter(i => d.rounds[i]).length;
+          const slotAmt = +(slotTicked * perRound).toFixed(2);
+          const isCurrentHour = slot.hour === curHour;
+
+          const card = document.createElement("div");
+          card.className = `slot-card${roundIndices.length > 0 && slotTicked === roundIndices.length ? " complete" : ""}${isCurrentHour ? " active-hour" : ""}`;
+          const badgeHtml = isCurrentHour
+            ? (winStatus.isOpen ? `<span class="hour-badge open">LIVE OPEN</span>` : `<span class="hour-badge upcoming">CURRENT HR</span>`)
+            : "";
+
+          card.innerHTML = `
+            <div class="slot-head">
+              <div>
+                <div class="slot-window">${slot.window} ${badgeHtml}</div>
+                <div class="slot-sub">2 fixed sessions (:10–:20 &amp; :25–:35)</div>
+              </div>
+              <div class="slot-amount">${fmtR(slotAmt)}</div>
+            </div>
+          `;
+
+          const roundsWrap = document.createElement("div");
+          roundsWrap.className = "slot-rounds";
+
+          roundIndices.forEach((rIdx, localPos) => {
+            const fallbackSessions = [":10–:20", ":25–:35"];
+            const sessionTime = (slot.sessions && slot.sessions[localPos]) ? slot.sessions[localPos] : (fallbackSessions[localPos] || ":25–:35");
+            const isSessionLive = isCurrentHour && winStatus.activeSession === (localPos + 1);
+            const isChecked = !!d.rounds[rIdx];
+
+            const lbl = document.createElement("label");
+            lbl.className = `round-tick${isChecked ? " checked locked-tick" : ""}${isSessionLive ? " session-open" : ""}`;
+            if (isChecked) {
+              lbl.title = "Locked once ticked. Use 'Untick / Reset This Day' below to unlock and reset.";
+            }
+
+            const leftWrap = document.createElement("span");
+            leftWrap.className = "round-tick-left";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = isChecked;
+            if (isChecked) {
+              cb.disabled = true;
+            }
+
+            cb.addEventListener("change", (ev) => {
+              if (isChecked) {
+                cb.checked = true;
+                return;
+              }
+              if (cb.checked) {
+                const rect = lbl.getBoundingClientRect();
+                const burstX = rect.left + rect.width / 2;
+                const burstY = rect.top + rect.height / 2;
+
+                d.rounds[rIdx] = true;
+                if (!Array.isArray(d.roundSignatures)) d.roundSignatures = Array(state.roundsPerDay).fill(null);
+                const sig = buildTickSignature(localPos + 1, sessionTime);
+                d.roundSignatures[rIdx] = sig;
+
+                saveState();
+                renderAll();
+                checkLimits(true);
+                launchFireworks(burstX, burstY);
+                sendWhatsAppRoundNotification(`Session ${localPos + 1} (Round #${rIdx + 1})`, perRound, sessionTime, sig);
+              }
+            });
+
+            if (isChecked) {
+              lbl.addEventListener("click", (e) => {
+                e.preventDefault();
+                showToast("Session locked once ticked. Use 'Untick / Reset This Day' to reset.");
+              });
+            }
+
+            const txt = document.createElement("span");
+            txt.textContent = `Session ${localPos + 1} (${sessionTime}) · ${fmtR(perRound)}`;
+            leftWrap.append(cb, txt);
+
+            const statusPill = document.createElement("span");
+            statusPill.className = `session-pill ${isChecked ? "locked" : (isSessionLive ? "open" : "closed")}`;
+            statusPill.textContent = isChecked ? "LOCKED" : (isSessionLive ? "OPEN" : "WINDOW");
+
+            lbl.append(leftWrap, statusPill);
+            roundsWrap.appendChild(lbl);
+          });
+
+          card.append(roundsWrap);
+
+          const foot = document.createElement("div");
+          foot.className = "slot-foot";
+          foot.innerHTML = `<span>${slotTicked}/${roundIndices.length} ticked &amp; locked</span><span>${slotTicked === roundIndices.length ? "Window Sealed" : "Active"}</span>`;
+          card.appendChild(foot);
+
+          const sigsWrap = document.createElement("div");
+          sigsWrap.className = "slot-sigs";
+          roundIndices.forEach(rIdx => {
+            const sig = Array.isArray(d.roundSignatures) ? d.roundSignatures[rIdx] : null;
+            if (d.rounds[rIdx] && sig) {
+              const sLine = document.createElement("div");
+              sLine.className = "slot-sig-line";
+              sLine.textContent = sig;
+              sigsWrap.appendChild(sLine);
+            }
+          });
+          if (sigsWrap.children.length > 0) card.appendChild(sigsWrap);
+
+          hoursGrid.appendChild(card);
+        });
+      }
+
+      /* ========================================================================
+         JOURNAL NOTES RENDER & PERSISTENCE
+         ======================================================================== */
+      function renderNotes() {
+        const d = state.days[state.activeDay];
+        const dates = getCalendarDates();
+        const badge = document.getElementById("notesDayBadge");
+        const diffEl = document.getElementById("dayDifficultiesInput");
+        const spendEl = document.getElementById("daySpendingsInput");
+        const amtEl = document.getElementById("daySpendingAmountInput");
+        const totalEl = document.getElementById("total23DaySpendingSummary");
+        const reportBadge = document.getElementById("reportTotalSpendBadge");
+
+        if (badge) badge.textContent = `Day ${state.activeDay + 1} (${dates[state.activeDay]}) · Notes`;
+        if (diffEl && document.activeElement !== diffEl) diffEl.value = d.difficultiesNote || "";
+        if (spendEl && document.activeElement !== spendEl) spendEl.value = d.spendingsNote || "";
+        if (amtEl && document.activeElement !== amtEl) amtEl.value = d.spendingAmount ? String(d.spendingAmount) : "";
+
+        const totalSpend = state.days.reduce((sum, item) => sum + (Number(item.spendingAmount) || 0), 0);
+        if (totalEl) totalEl.textContent = `Total 23-Day Recorded Spendings: ${fmtR(totalSpend)}`;
+        if (reportBadge) reportBadge.textContent = `Total Spendings: ${fmtR(totalSpend)}`;
+      }
+
+      function saveCurrentDayNotes(announce = false) {
+        const d = state.days[state.activeDay];
+        const diffEl = document.getElementById("dayDifficultiesInput");
+        const spendEl = document.getElementById("daySpendingsInput");
+        const amtEl = document.getElementById("daySpendingAmountInput");
+        const statusEl = document.getElementById("notesSavedStatus");
+
+        if (diffEl) d.difficultiesNote = diffEl.value;
+        if (spendEl) d.spendingsNote = spendEl.value;
+        if (amtEl) d.spendingAmount = Math.max(0, +(parseFloat(amtEl.value) || 0).toFixed(2));
+
+        saveState();
+        renderNotes();
+        renderReports();
+
+        if (statusEl) {
+          const nowStr = new Date().toLocaleTimeString("en-GB", { hour12: false });
+          statusEl.textContent = `Saved for Day ${state.activeDay + 1} at ${nowStr}.`;
+        }
+        if (announce) {
+          speak(`Day ${state.activeDay + 1} difficulties and spendings notes saved.`);
+          showToast(`Day ${state.activeDay + 1} journal notes saved.`);
+        }
+      }
+
+      document.getElementById("dayDifficultiesInput").addEventListener("input", () => saveCurrentDayNotes(false));
+      document.getElementById("daySpendingsInput").addEventListener("input", () => saveCurrentDayNotes(false));
+      document.getElementById("daySpendingAmountInput").addEventListener("input", () => saveCurrentDayNotes(false));
+      document.getElementById("saveDayNotesBtn").addEventListener("click", () => saveCurrentDayNotes(true));
+
+      /* ========================================================================
+         INTERFACE 2 RENDERERS: PROJECTIONS, LEDGER, CALENDAR, RULES & REPORTS
+         ======================================================================== */
+      function renderProjections() {
+        const html = buildProjectionRows().map(r => {
+          const rowCls = [r.reached ? "won-day" : "", r.dayIndex === state.activeDay ? "current-day" : ""].filter(Boolean).join(" ");
+          const resultHtml = r.reached
+            ? `<span class="status-badge won">☑ WON THE DAY</span>`
+            : `<span class="status-badge pending">☐ Target not reached</span>`;
+          return `<tr class="${rowCls}">
+            <td><strong>Day ${r.dayNum}</strong></td>
+            <td>${r.dateStr}</td>
+            <td>${fmtR(r.base)}</td>
+            <td>${fmtR(r.perRound)}</td>
+            <td>${fmtR(r.target)}</td>
+            <td style="font-weight:800; color:var(--gold-bright);">${fmtR(r.cumBalance)}</td>
+            <td>${resultHtml}</td>
+          </tr>`;
+        }).join("");
+        document.getElementById("fullProjectionBody").innerHTML = html;
+      }
+
+      function renderLedger() {
+        const totalRec = state.days.reduce((s, _, idx) => s + getDayTickedAmount(idx), 0);
+        const totalWith = state.days.reduce((s, x) => s + (x.withdrawn || 0), 0);
+        document.getElementById("valRecorded").textContent = fmtR(totalRec);
+        document.getElementById("valWithdrawn").textContent = fmtR(totalWith);
+        document.getElementById("valExposure").textContent = fmtR(Math.max(0, totalRec - totalWith));
+        document.getElementById("valProjected").textContent = fmtR(buildProjectionRows().slice(-1)[0].cumBalance);
+
+        document.getElementById("allocVault").value = state.allocation.vault;
+        document.getElementById("allocWithdraw").value = state.allocation.withdraw;
+        document.getElementById("allocDesk").value = state.allocation.desk;
+
+        const vPct = Math.max(0, Math.min(100, state.allocation.vault));
+        const wPct = Math.max(0, Math.min(100, state.allocation.withdraw));
+        const dPct = Math.max(0, Math.min(100, state.allocation.desk));
+
+        document.getElementById("allocationBreakdown").innerHTML = `
+          <div class="alloc-row">
+            <div class="alloc-row-top"><span><strong>Vault Reserve (${vPct}%)</strong></span><span style="color:var(--gold-bright); font-weight:800;">${fmtR(totalRec * vPct / 100)}</span></div>
+            <div class="alloc-mini-bar"><div class="alloc-mini-fill" style="width:${vPct}%; background:var(--gold-bright);"></div></div>
+          </div>
+          <div class="alloc-row">
+            <div class="alloc-row-top"><span><strong>Protected Withdrawal (${wPct}%)</strong></span><span style="color:var(--ok); font-weight:800;">${fmtR(totalRec * wPct / 100)}</span></div>
+            <div class="alloc-mini-bar"><div class="alloc-mini-fill" style="width:${wPct}%; background:var(--ok);"></div></div>
+          </div>
+          <div class="alloc-row">
+            <div class="alloc-row-top"><span><strong>Active Desk Buffer (${dPct}%)</strong></span><span style="color:#93c5fd; font-weight:800;">${fmtR(totalRec * dPct / 100)}</span></div>
+            <div class="alloc-mini-bar"><div class="alloc-mini-fill" style="width:${dPct}%; background:#60a5fa;"></div></div>
+          </div>
+        `;
+
+        document.getElementById("txHistoryBody").innerHTML = state.transactions.slice(0, 30).map(t =>
+          `<tr>
+            <td>Day ${t.day} (${t.date})</td>
+            <td style="color:${t.type === "withdrawn" ? "var(--ok)" : "var(--gold-bright)"}; font-weight:800;">${t.type === "withdrawn" ? "WITHDRAWN" : "RECORDED"}</td>
+            <td><strong>${fmtR(t.amount)}</strong></td>
+            <td>${escapeHtml(t.note)}</td>
+          </tr>`
+        ).join("") || `<tr><td colspan="4" style="color:var(--muted);">No extra ledger entries yet. Ticked rounds automatically feed your Recorded Pool.</td></tr>`;
+      }
+
+      function renderRules() {
+        document.getElementById("limitRoundsInput").value = state.limits.maxRounds;
+        document.getElementById("limitWithdrawsInput").value = state.limits.maxWithdrawals;
+        document.getElementById("minWithdrawPctInput").value = state.limits.minWithdrawPct;
+        const d = state.days[state.activeDay];
+        const list = document.getElementById("stopRulesList");
+        list.innerHTML = "";
+        DEFAULT_STOP_RULES.forEach((rule, idx) => {
+          const row = document.createElement("label");
+          row.className = "rule-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = !!d.rulesChecked[idx];
+          cb.style.minHeight = "19px";
+          cb.style.width = "19px";
+          cb.style.accentColor = "var(--ok)";
+          cb.addEventListener("change", () => {
+            d.rulesChecked[idx] = cb.checked;
+            saveState();
+          });
+          const span = document.createElement("span");
+          span.textContent = rule;
+          row.append(cb, span);
+          list.appendChild(row);
+        });
+      }
+
+      function renderCalendar() {
+        const rpd = state.roundsPerDay;
+        const grid = document.getElementById("calendarGrid");
+        grid.innerHTML = "";
+        state.days.forEach((_, idx) => {
+          const done = getDayTickedCount(idx);
+          const dayTheme = DAILY_THEMES[idx] || DAILY_THEMES[0];
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = `cal-cell${idx === state.activeDay ? " active" : ""}${done === rpd ? " sealed" : ""}`;
+          cell.style.borderLeft = `4px solid ${dayTheme.bright}`;
+          cell.innerHTML = `
+            <div style="font-weight:800; color:var(--gold-bright); font-size:0.86rem;">
+              <span class="cal-swatch-dot" style="background:${dayTheme.bright};"></span>Day ${idx + 1} · ${getShortDate(idx)}
+            </div>
+            <div style="font-size:0.7rem; color:var(--muted); font-weight:600;">${dayTheme.name.replace(/^Day \d+ · /, "")}</div>
+            <div style="font-size:0.74rem; color:var(--muted);">${fmtR(getPerRoundRate(idx))} / round</div>
+            <div style="margin-top:3px; font-size:0.8rem; font-weight:600;">${done}/${rpd} ticked</div>
+            <div style="font-size:0.82rem; color:var(--ok); font-weight:800;">${fmtR(getDayTickedAmount(idx))}</div>
+          `;
+          cell.addEventListener("click", () => {
+            selectDay(idx);
+            setActiveWorkspace("desk");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          grid.appendChild(cell);
+        });
+      }
+
+      function renderReports() {
+        const rpd = state.roundsPerDay;
+        const chunks = [
+          { label: "Days 1–7", start: 0, end: 7 },
+          { label: "Days 8–14", start: 7, end: 14 },
+          { label: "Days 15–21", start: 14, end: 21 },
+          { label: `Days 22–${TOTAL_DAYS}`, start: 21, end: TOTAL_DAYS }
+        ];
+        document.getElementById("weeklyReportBody").innerHTML = chunks.map(w => {
+          const slice = state.days.slice(w.start, w.end);
+          const comp = slice.reduce((s, _, i) => s + getDayTickedCount(w.start + i), 0);
+          return `<tr>
+            <td><strong>${w.label}</strong></td>
+            <td>${comp}</td>
+            <td>${(slice.length * rpd) - comp}</td>
+            <td style="color:var(--gold-bright); font-weight:700;">${fmtR(slice.reduce((s, _, i) => s + getDayTickedAmount(w.start + i), 0))}</td>
+            <td style="color:var(--ok); font-weight:700;">${fmtR(slice.reduce((s, d) => s + (d.withdrawn || 0), 0))}</td>
+          </tr>`;
+        }).join("");
+
+        const dates = getCalendarDates();
+        document.getElementById("dailyReportBody").innerHTML = state.days.map((_, i) =>
+          `<tr class="${i === state.activeDay ? "current-day" : ""}">
+            <td><strong>Day ${i + 1}</strong></td>
+            <td>${dates[i]}</td>
+            <td>${fmtR(getPerRoundRate(i))}</td>
+            <td>${getDayTickedCount(i)}/${rpd}</td>
+            <td style="color:var(--ok); font-weight:700;">${fmtR(getDayTickedAmount(i))}</td>
+          </tr>`
+        ).join("");
+
+        const notesBody = document.getElementById("notesReportBody");
+        if (notesBody) {
+          notesBody.innerHTML = state.days.map((dayObj, i) => {
+            const diffTxt = escapeHtml(dayObj.difficultiesNote || "").trim() || `<span style="color:var(--muted);">—</span>`;
+            const spendTxt = escapeHtml(dayObj.spendingsNote || "").trim() || `<span style="color:var(--muted);">—</span>`;
+            const spendVal = Number(dayObj.spendingAmount) || 0;
+            return `<tr class="${i === state.activeDay ? "current-day" : ""}">
+              <td><strong>Day ${i + 1}</strong></td>
+              <td>${dates[i]}</td>
+              <td style="white-space:pre-wrap; max-width:280px;">${diffTxt}</td>
+              <td style="white-space:pre-wrap; max-width:280px;">${spendTxt}</td>
+              <td style="color:${spendVal > 0 ? "#fca5a5" : "var(--muted)"}; font-weight:800;">${fmtR(spendVal)}</td>
+            </tr>`;
+          }).join("");
+        }
+      }
+
+      /* ========================================================================
+         JSON BACKUP & RESTORE
+         ======================================================================== */
+      document.getElementById("exportBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `the-vault-v21-unified-23day-900start-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("JSON backup exported.");
+      });
+
+      const importInput = document.getElementById("importInput");
+      document.getElementById("importBtn").addEventListener("click", () => importInput.click());
+      importInput.addEventListener("change", async e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (Array.isArray(parsed.days) && parsed.days.length === TOTAL_DAYS) {
+            state = { ...defaultState(), ...parsed };
+            syncRounds();
+            document.getElementById("startDateInput").value = state.startDate;
+            document.getElementById("roundsPerDayInput").value = String(state.roundsPerDay);
+            document.getElementById("hoursPerDayInput").value = String(state.hoursPerDay);
+            document.getElementById("phoneNameInput").value = state.phoneName || "Thabani";
+            document.getElementById("waPhoneInput").value = state.waPhone || "0721182551";
+            document.getElementById("waAutoToggle").checked = state.waAutoEnabled !== false;
+            document.getElementById("autoDailyThemeToggle").checked = state.autoDailyTheme !== false;
+            if (state.autoDailyTheme) applyTheme(state.activeDay, true);
+            else applyTheme(state.theme, false);
+            applyPhotoSettings();
+            updateWhatsAppBadge();
+            saveState();
+            renderDaySelect();
+            renderAll();
+            speak("Backup restored.");
+            showToast("Vault backup successfully restored.");
+          } else {
+            showToast("Backup file format invalid (requires 23 days).");
+          }
+        } catch {
+          showToast("Unable to parse JSON backup file.");
+        }
+        importInput.value = "";
+      });
+
+      /* ========================================================================
+         MASTER INITIALIZATION
+         ======================================================================== */
+      function renderAll() {
+        renderHourlyAndSummary();
+        updateLiveClockAndDevice();
+        renderNotes();
+        renderProjections();
+        renderLedger();
+        renderRules();
+        renderCalendar();
+        renderReports();
+        checkLimits(false);
+      }
+
+      syncRounds();
+      populateThemeSelect();
+      document.getElementById("startDateInput").value = state.startDate;
+      document.getElementById("roundsPerDayInput").value = String(state.roundsPerDay);
+      document.getElementById("hoursPerDayInput").value = String(state.hoursPerDay);
+      if (!state.phoneName || !state.phoneName.trim()) state.phoneName = "Thabani";
+      document.getElementById("phoneNameInput").value = state.phoneName;
+      document.getElementById("waPhoneInput").value = state.waPhone || "0721182551";
+      document.getElementById("waAutoToggle").checked = state.waAutoEnabled !== false;
+      document.getElementById("autoDailyThemeToggle").checked = state.autoDailyTheme !== false;
+
+      if (state.autoDailyTheme) {
+        applyTheme(state.activeDay, true);
+      } else {
+        applyTheme(state.theme, false);
+      }
+      applyPhotoSettings();
+      setActiveWorkspace(state.activeWorkspace || "desk");
+      updateWhatsAppBadge();
+      renderDaySelect();
+      renderAll();
+      armReminder();
+      setInterval(updateLiveClockAndDevice, 1000);
+    })();
+  </script>
+</body>
+</html>
